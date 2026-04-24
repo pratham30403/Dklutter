@@ -5,9 +5,14 @@ import os, shutil, json
 # =====================================================
 # FILES
 # =====================================================
-RULES_FILE = "custom_rules.json"
-HISTORY_FILE = "history.json"
-SETTINGS_FILE = "settings.json"
+import os
+
+APP_DIR = os.path.join(os.getenv("LOCALAPPDATA"), "DKlutter")
+os.makedirs(APP_DIR, exist_ok=True)
+
+RULES_FILE = os.path.join(APP_DIR, "custom_rules.json")
+HISTORY_FILE = os.path.join(APP_DIR, "history.json")
+SETTINGS_FILE = os.path.join(APP_DIR, "settings.json")
 
 selected_folder = ""
 textbox = None
